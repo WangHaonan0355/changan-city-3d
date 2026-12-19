@@ -3347,6 +3347,17 @@ class GLTFParser {
 
 		const parser = this;
 
+		// Local fix for the Chang'an model: it contains dangling texture
+		// references (left over from one unused prop). Skip those instead of
+		// letting loadTexture crash on an out-of-range texture index.
+		if ( mapDef == null || typeof mapDef.index !== 'number' || ! parser.json.textures || ! parser.json.textures[ mapDef.index ] ) {
+
+			materialParams[ mapName ] = null;
+
+			return Promise.resolve( null );
+
+		}
+
 		return this.getDependency( 'texture', mapDef.index ).then( function ( texture ) {
 
 			if ( ! texture ) return null;

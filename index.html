@@ -156,16 +156,10 @@ draco.preload();
 const loader = new GLTFLoader();
 loader.setDRACOLoader(draco);
 // The source model's only 3 textures belong to one irrelevant CC0 prop, and a
-// dangling texture entry makes GLTFLoader throw inside loadTexture, which
-// aborts the entire load. Fail soft instead: an unusable texture becomes null.
-const realAssign = GLTFLoader.prototype.assignTexture;
-GLTFLoader.prototype.assignTexture = function (materialParams, mapName, mapDef) {
-  if (mapDef == null || typeof mapDef.index !== 'number') {
-    materialParams[mapName] = null;
-    return;
-  }
-  return realAssign.call(this, materialParams, mapName, mapDef);
-};
+// dangling texture reference used to make GLTFLoader throw inside loadTexture,
+// which aborted the entire load. The bundled vendor/loaders/GLTFLoader.js now
+// guards assignTexture against out-of-range texture indices, so a bad texture
+// becomes null and the geometry still renders.
 
 // cache-bust the model URL so a rebuilt GLB is never masked by a stale cache
 const SAMPLE = new URLSearchParams(location.search).has('sample');
