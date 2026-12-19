@@ -1,0 +1,47 @@
+[
+  {
+    "code": "D01",
+    "temple": "大兴善寺（史载尽占靖善坊一坊）",
+    "hall_x": 1200,
+    "hall_y": -2337,
+    "offset_dx": 0,
+    "offset_dy": -70,
+    "side_half": 95
+  },
+  {
+    "code": "D02",
+    "temple": "大慈恩寺（史载占晋昌坊之半）",
+    "hall_x": 2000,
+    "hall_y": -2337,
+    "offset_dx": 0,
+    "offset_dy": -70,
+    "side_half": 78
+  },
+  {
+    "code": "D03",
+    "temple": "荐福寺（史载占开化坊南半，塔院在安仁坊）",
+    "hall_x": 1200,
+    "hall_y": -1203,
+    "offset_dx": 0,
+    "offset_dy": -70,
+    "side_half": 70
+  },
+  {
+    "code": "D04",
+    "temple": "青龙寺（史载占新昌坊四分之一）",
+    "hall_x": 3600,
+    "hall_y": -2337,
+    "offset_dx": 0,
+    "offset_dy": -70,
+    "side_half": 55
+  },
+  {
+    "code": "D05",
+    "temple": "西明寺（史载占延康坊四分之一）",
+    "hall_x": -2800,
+    "hall_y": 497,
+    "offset_dx": 0,
+    "offset_dy": -70,
+    "side_half": 55
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "rendered": [
+    {
+      "key": "city",
+      "path": "/workspace/changan_fullscale/tang_changan_v9_city_cinematic.png",
+      "size": [
+        2200,
+        1375
+      ],
+      "bytes": 3602857
+    },
+    {
+      "key": "taiji",
+      "path": "/workspace/changan_fullscale/tang_changan_v9_taiji_cinematic.png",
+      "size": [
+        2560,
+        1072
+      ],
+      "bytes": 2793082
+    },
+    {
+      "key": "daming",
+      "path": "/workspace/changan_fullscale/tang_changan_v9_daming_cinematic.png",
+      "size": [
+        2560,
+        1072
+      ],
+      "bytes": 2474810
+    },
+    {
+      "key": "market",
+      "path": "/workspace/changan_fullscale/tang_changan_v9_west_market_cinematic.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "bytes": 1976729
+    },
+    {
+      "key": "pagoda",
+      "path": "/workspace/changan_fullscale/tang_changan_v9_pagoda_cinematic.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "bytes": 2031452
+    },
+    {
+      "key": "courtyard",
+      "path": "/workspace/changan_fullscale/tang_changan_v9_courtyard_cinematic.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "bytes": 2224441
+    },
+    {
+      "key": "qujiang",
+      "path": "/workspace/changan_fullscale/tang_changan_v9_qujiang_cinematic.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "bytes": 1860247
+    }
+  ],
+  "failures": [],
+  "contact_sheet": {
+    "path": "/workspace/changan_fullscale/tang_changan_v9_cinematic_contact_sheet.png",
+    "size": [
+      2400,
+      2364
+    ],
+    "bytes": 5044564
+  },
+  "asset_checks": {
+    "blend": {
+      "exists": true,
+      "bytes": 72983808
+    },
+    "full_glb": {
+      "exists": true,
+      "bytes": 51860424,
+      "valid_glb": true,
+      "header": {
+        "magic": "glTF",
+        "version": 2,
+        "declared_bytes": 51860424,
+        "actual_bytes": 51860424
+      }
+    },
+    "tile_zip": {
+      "exists": true,
+      "bytes": 22613188,
+      "glb_count": 12,
+      "all_glb_valid": true,
+      "invalid_entries": []
+    },
+    "world": {
+      "wards": 108,
+      "tiles": 12,
+      "market_stats": {
+        "西市": {
+          "stalls": 62,
+          "figures": 186,
+          "carts": 10,
+          "trees": 26
+        },
+        "东市": {
+          "stalls": 62,
+          "figures": 186,
+          "carts": 10,
+          "trees": 26
+        }
+      },
+      "duplicate_tower_handled": true
+    }
+  },
+  "blend": "/workspace/changan_fullscale/tang_changan_free_explore_v9_explorable_cinematic.blend",
+  "combined_glb": "/workspace/changan_fullscale/tang_changan_free_explore_v9_full_world.glb",
+  "tile_archive": "/workspace/changan_fullscale/tang_changan_v9_world_tiles.zip",
+  "results_json": "/workspace/changan_fullscale/v9_deliverable_validation.json"
+}

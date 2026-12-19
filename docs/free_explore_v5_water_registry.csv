@@ -1,0 +1,9 @@
+﻿id,name,type,path_length_m,water_width_m,bank_width_each_side_m,evidence,confidence,GameID
+YONGAN,永安渠,canal,8605.3,20.0,2.5,C_game_reconstruction,low,WATER-CANAL-V5-YONGAN
+QINGMING,清明渠,canal,7495.3,18.0,2.5,C_game_reconstruction,low,WATER-CANAL-V5-QINGMING
+LONGSHOU,龙首渠,canal,4948.1,20.0,2.5,C_game_reconstruction,low,WATER-CANAL-V5-LONGSHOU
+LONGSHOU_DAMING_BRANCH,龙首渠_入大明宫东内苑支线,canal,1256.0,16.0,2.5,C_game_reconstruction,low,WATER-CANAL-V5-LONGSHOU_DAMING_BRANCH
+HUANGQU_INLET,黄渠_入曲江水系,canal,1332.0,18.0,2.5,C_game_reconstruction,low,WATER-CANAL-V5-HUANGQU_INLET
+QUJIANG_OVERFLOW,曲江溢流_西北方向范围示意,canal,1104.2,14.0,2.5,C_game_reconstruction,low,WATER-CANAL-V5-QUJIANG_OVERFLOW
+WEST_MARKET_TO_TAIYE,漕渠_西市至大明宫太液池路线示意,canal,16435.9,22.0,2.5,C_game_reconstruction,low,WATER-CANAL-V5-WEST_MARKET_TO_TAIYE
+QUJIANG,曲江池,pond_proxy,,about 700 x 470 footprint,approx 5-8m visual rim,C_game_reconstruction,low,WATER-POND-V5-QUJIANG

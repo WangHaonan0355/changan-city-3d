@@ -1,0 +1,41 @@
+[
+  {
+    "temple": "大兴善寺",
+    "ward_id": "41",
+    "x": 1200.0,
+    "y": -1700.0,
+    "col": "街东第1街",
+    "rank": 5,
+    "confidence": "中"
+  },
+  {
+    "temple": "大慈恩寺(大雁塔)",
+    "ward_id": null,
+    "col": "第3街",
+    "rank": 14,
+    "confidence": "无"
+  },
+  {
+    "temple": "荐福寺(小雁塔)",
+    "ward_id": "63",
+    "x": 400.0,
+    "y": -0.0,
+    "col": "街东第1街",
+    "rank": 2,
+    "confidence": "中"
+  },
+  {
+    "temple": "青龙寺",
+    "ward_id": null,
+    "col": "第5街",
+    "rank": 8,
+    "confidence": "无"
+  },
+  {
+    "temple": "西明寺",
+    "ward_id": null,
+    "col": "第3街",
+    "rank": 7,
+    "confidence": "无"
+  }
+]

@@ -1,0 +1,737 @@
+{
+  "project": "唐长安自由探索地图 V7｜开放世界细化与电影渲染",
+  "baseline": "Preserves v5 water/ward/city layout and v6 palace expansion; original v5 files unchanged.",
+  "coordinate_system": {
+    "units": "meters",
+    "scale": "1 Blender Unit = 1 m",
+    "x": "east",
+    "y": "north",
+    "z": "up",
+    "origin": "project city-map origin"
+  },
+  "world": {
+    "footprint_m": [
+      9600,
+      8500
+    ],
+    "wards": 108,
+    "house_objects": 19482,
+    "courtyards": 4620,
+    "macro_streaming_tiles": 12
+  },
+  "pois": [
+    {
+      "id": "POI_TAIJI_CHENGTIAN",
+      "name": "太极宫·承天门",
+      "type": "gate",
+      "position_m": [
+        0,
+        2620,
+        2.2
+      ],
+      "evidence": "C_game_reconstruction",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_TAIJI_HALL",
+      "name": "太极宫·太极殿",
+      "type": "palace_hall",
+      "position_m": [
+        0,
+        3230,
+        2.4
+      ],
+      "evidence": "B_documented_name_sequence_C_reconstructed_geometry",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_LIANGYI_HALL",
+      "name": "太极宫·两仪殿",
+      "type": "palace_hall",
+      "position_m": [
+        0,
+        3650,
+        2.35
+      ],
+      "evidence": "B_documented_name_sequence_C_reconstructed_geometry",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_DAMING_DANFENG",
+      "name": "大明宫·丹凤门",
+      "type": "gate",
+      "position_m": [
+        3200,
+        4258,
+        2.25
+      ],
+      "evidence": "B_documented_sequence_C_reconstructed_geometry",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_DAMING_HANYUAN",
+      "name": "大明宫·含元殿",
+      "type": "palace_hall",
+      "position_m": [
+        3200,
+        4835,
+        19
+      ],
+      "evidence": "B_archaeological_site_anchor_C_reconstructed_geometry",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_DAMING_XUANZHENG",
+      "name": "大明宫·宣政殿",
+      "type": "palace_hall",
+      "position_m": [
+        3200,
+        5420,
+        2.45
+      ],
+      "evidence": "B_documented_name_sequence_C_reconstructed_geometry",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_DAMING_ZICHEN",
+      "name": "大明宫·紫宸殿",
+      "type": "palace_hall",
+      "position_m": [
+        3200,
+        5890,
+        2.45
+      ],
+      "evidence": "B_documented_name_sequence_C_reconstructed_geometry",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_TAIYE_POND",
+      "name": "大明宫·太液池",
+      "type": "garden_water",
+      "position_m": [
+        3240,
+        6250,
+        2.58
+      ],
+      "evidence": "B_documented_north_garden_C_reconstructed_shoreline",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_WEST_MARKET",
+      "name": "西市",
+      "type": "market",
+      "position_m": [
+        -2400,
+        -850,
+        2.1
+      ],
+      "evidence": "B_documented_market_C_reconstructed_layout",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_EAST_MARKET",
+      "name": "东市",
+      "type": "market",
+      "position_m": [
+        2400,
+        -850,
+        2.1
+      ],
+      "evidence": "B_documented_market_C_reconstructed_layout",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_BIG_WILD_GOOSE_PAGODA",
+      "name": "大慈恩寺·大雁塔",
+      "type": "temple_pagoda",
+      "position_m": [
+        2000,
+        -2266.67,
+        2.1
+      ],
+      "evidence": "B_documented_site_C_reconstructed_layout",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_XINGQING_PALACE",
+      "name": "兴庆宫",
+      "type": "palace_garden",
+      "position_m": [
+        2000,
+        850,
+        2.1
+      ],
+      "evidence": "B_documented_site_C_reconstructed_layout",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_QUJIANG_POND",
+      "name": "曲江池园林",
+      "type": "garden_water",
+      "position_m": [
+        3600,
+        -2833.33,
+        2.2
+      ],
+      "evidence": "B_documented_area_C_reconstructed_shoreline",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_ZHUQUE_AVENUE",
+      "name": "朱雀大街",
+      "type": "avenue",
+      "position_m": [
+        0,
+        0,
+        2.1
+      ],
+      "evidence": "B_documented_axis_C_reconstructed_detail",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_SOUTH_W",
+      "name": "外郭城门·SOUTH_W",
+      "type": "outer_gate",
+      "position_m": [
+        -3200,
+        -4250,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_SOUTH_C",
+      "name": "外郭城门·SOUTH_C",
+      "type": "outer_gate",
+      "position_m": [
+        0,
+        -4250,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_SOUTH_E",
+      "name": "外郭城门·SOUTH_E",
+      "type": "outer_gate",
+      "position_m": [
+        3200,
+        -4250,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_NORTH_W",
+      "name": "外郭城门·NORTH_W",
+      "type": "outer_gate",
+      "position_m": [
+        -3200,
+        4250,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_NORTH_C",
+      "name": "外郭城门·NORTH_C",
+      "type": "outer_gate",
+      "position_m": [
+        0,
+        4250,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_NORTH_E",
+      "name": "外郭城门·NORTH_E",
+      "type": "outer_gate",
+      "position_m": [
+        3200,
+        4250,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_WEST_S",
+      "name": "外郭城门·WEST_S",
+      "type": "outer_gate",
+      "position_m": [
+        -4800,
+        -1983.33,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_WEST_C",
+      "name": "外郭城门·WEST_C",
+      "type": "outer_gate",
+      "position_m": [
+        -4800,
+        0,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_WEST_N",
+      "name": "外郭城门·WEST_N",
+      "type": "outer_gate",
+      "position_m": [
+        -4800,
+        1983.33,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_EAST_S",
+      "name": "外郭城门·EAST_S",
+      "type": "outer_gate",
+      "position_m": [
+        4800,
+        -1983.33,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_EAST_C",
+      "name": "外郭城门·EAST_C",
+      "type": "outer_gate",
+      "position_m": [
+        4800,
+        0,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    },
+    {
+      "id": "POI_GATE_EAST_N",
+      "name": "外郭城门·EAST_N",
+      "type": "outer_gate",
+      "position_m": [
+        4800,
+        1983.33,
+        2.0
+      ],
+      "evidence": "B_city_wall_and_gate_sequence_C_game_scale",
+      "gameplay_anchor": true
+    }
+  ],
+  "routes": [
+    {
+      "route_id": "ROUTE_TAIJI_CEREMONIAL_AXIS",
+      "name": "太极宫中轴",
+      "poi_ids": [
+        "POI_TAIJI_CHENGTIAN",
+        "POI_TAIJI_HALL",
+        "POI_LIANGYI_HALL"
+      ],
+      "evidence": "B_documented_sequence_C_reconstructed_distances"
+    },
+    {
+      "route_id": "ROUTE_DAMING_COURT_AND_GARDEN",
+      "name": "大明宫·朝会至太液池",
+      "poi_ids": [
+        "POI_DAMING_DANFENG",
+        "POI_DAMING_HANYUAN",
+        "POI_DAMING_XUANZHENG",
+        "POI_DAMING_ZICHEN",
+        "POI_TAIYE_POND"
+      ],
+      "evidence": "B_documented_sequence_C_reconstructed_distances"
+    },
+    {
+      "route_id": "ROUTE_MARKET_TO_MARKET",
+      "name": "东西市商贸路线（示意）",
+      "poi_ids": [
+        "POI_WEST_MARKET",
+        "POI_ZHUQUE_AVENUE",
+        "POI_EAST_MARKET"
+      ],
+      "evidence": "B_documented_market_sites_C_gameplay_route"
+    },
+    {
+      "route_id": "ROUTE_TEMPLE_PALACE_GARDEN",
+      "name": "寺观—宫苑—曲江游线（示意）",
+      "poi_ids": [
+        "POI_BIG_WILD_GOOSE_PAGODA",
+        "POI_XINGQING_PALACE",
+        "POI_QUJIANG_POND"
+      ],
+      "evidence": "B_documented_sites_C_gameplay_route"
+    }
+  ],
+  "tiles": [
+    {
+      "tile_id": "CA_V7_X00_Y00",
+      "bounds_m": {
+        "min_x": -4800.0,
+        "max_x": -1600.0,
+        "min_y": -4800.0,
+        "max_y": -1600.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12,
+        19,
+        20,
+        26,
+        27,
+        28,
+        36,
+        37,
+        38,
+        39
+      ],
+      "poi_ids": [
+        "POI_GATE_SOUTH_W",
+        "POI_GATE_WEST_S"
+      ],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X00_Y00.glb"
+    },
+    {
+      "tile_id": "CA_V7_X01_Y00",
+      "bounds_m": {
+        "min_x": -1600.0,
+        "max_x": 1600.0,
+        "min_y": -4800.0,
+        "max_y": -1600.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [
+        4,
+        5,
+        6,
+        13,
+        14,
+        15,
+        21,
+        22,
+        29,
+        30,
+        31,
+        32,
+        40,
+        41
+      ],
+      "poi_ids": [
+        "POI_GATE_SOUTH_C"
+      ],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X01_Y00.glb"
+    },
+    {
+      "tile_id": "CA_V7_X02_Y00",
+      "bounds_m": {
+        "min_x": 1600.0,
+        "max_x": 4800.0,
+        "min_y": -4800.0,
+        "max_y": -1600.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [
+        7,
+        8,
+        9,
+        16,
+        17,
+        18,
+        23,
+        24,
+        25,
+        33,
+        34,
+        35,
+        42,
+        43,
+        44
+      ],
+      "poi_ids": [
+        "POI_BIG_WILD_GOOSE_PAGODA",
+        "POI_QUJIANG_POND",
+        "POI_GATE_SOUTH_E",
+        "POI_GATE_EAST_S"
+      ],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X02_Y00.glb"
+    },
+    {
+      "tile_id": "CA_V7_X00_Y01",
+      "bounds_m": {
+        "min_x": -4800.0,
+        "max_x": -1600.0,
+        "min_y": -1600.0,
+        "max_y": 1600.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [
+        45,
+        51,
+        52,
+        58,
+        59,
+        60,
+        67,
+        68,
+        75,
+        76,
+        77
+      ],
+      "poi_ids": [
+        "POI_WEST_MARKET",
+        "POI_GATE_WEST_C"
+      ],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X00_Y01.glb"
+    },
+    {
+      "tile_id": "CA_V7_X01_Y01",
+      "bounds_m": {
+        "min_x": -1600.0,
+        "max_x": 1600.0,
+        "min_y": -1600.0,
+        "max_y": 1600.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [
+        46,
+        47,
+        48,
+        49,
+        53,
+        54,
+        55,
+        61,
+        62,
+        63,
+        64,
+        69,
+        70
+      ],
+      "poi_ids": [
+        "POI_ZHUQUE_AVENUE"
+      ],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X01_Y01.glb"
+    },
+    {
+      "tile_id": "CA_V7_X02_Y01",
+      "bounds_m": {
+        "min_x": 1600.0,
+        "max_x": 4800.0,
+        "min_y": -1600.0,
+        "max_y": 1600.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [
+        50,
+        56,
+        57,
+        65,
+        66,
+        71,
+        72,
+        73,
+        74,
+        78,
+        79,
+        80
+      ],
+      "poi_ids": [
+        "POI_EAST_MARKET",
+        "POI_XINGQING_PALACE",
+        "POI_GATE_EAST_C"
+      ],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X02_Y01.glb"
+    },
+    {
+      "tile_id": "CA_V7_X00_Y02",
+      "bounds_m": {
+        "min_x": -4800.0,
+        "max_x": -1600.0,
+        "min_y": 1600.0,
+        "max_y": 4800.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [
+        81,
+        82,
+        83,
+        87,
+        88,
+        89,
+        93,
+        94,
+        95,
+        99,
+        100,
+        101,
+        102,
+        105,
+        106
+      ],
+      "poi_ids": [
+        "POI_GATE_NORTH_W",
+        "POI_GATE_WEST_N"
+      ],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X00_Y02.glb"
+    },
+    {
+      "tile_id": "CA_V7_X01_Y02",
+      "bounds_m": {
+        "min_x": -1600.0,
+        "max_x": 1600.0,
+        "min_y": 1600.0,
+        "max_y": 4800.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [],
+      "poi_ids": [
+        "POI_TAIJI_CHENGTIAN",
+        "POI_TAIJI_HALL",
+        "POI_LIANGYI_HALL",
+        "POI_GATE_NORTH_C"
+      ],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X01_Y02.glb"
+    },
+    {
+      "tile_id": "CA_V7_X02_Y02",
+      "bounds_m": {
+        "min_x": 1600.0,
+        "max_x": 4800.0,
+        "min_y": 1600.0,
+        "max_y": 4800.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [
+        84,
+        85,
+        86,
+        90,
+        91,
+        92,
+        96,
+        97,
+        98,
+        103,
+        104,
+        107,
+        108
+      ],
+      "poi_ids": [
+        "POI_DAMING_DANFENG",
+        "POI_GATE_NORTH_E",
+        "POI_GATE_EAST_N"
+      ],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X02_Y02.glb"
+    },
+    {
+      "tile_id": "CA_V7_X00_Y03",
+      "bounds_m": {
+        "min_x": -4800.0,
+        "max_x": -1600.0,
+        "min_y": 4800.0,
+        "max_y": 8000.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [],
+      "poi_ids": [],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X00_Y03.glb"
+    },
+    {
+      "tile_id": "CA_V7_X01_Y03",
+      "bounds_m": {
+        "min_x": -1600.0,
+        "max_x": 1600.0,
+        "min_y": 4800.0,
+        "max_y": 8000.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [],
+      "poi_ids": [],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X01_Y03.glb"
+    },
+    {
+      "tile_id": "CA_V7_X02_Y03",
+      "bounds_m": {
+        "min_x": 1600.0,
+        "max_x": 4800.0,
+        "min_y": 4800.0,
+        "max_y": 8000.0,
+        "min_z": -20,
+        "max_z": 180
+      },
+      "ward_ids": [],
+      "poi_ids": [
+        "POI_DAMING_HANYUAN",
+        "POI_DAMING_XUANZHENG",
+        "POI_DAMING_ZICHEN",
+        "POI_TAIYE_POND"
+      ],
+      "recommended_runtime_policy": "stream by player position; retain neighboring tiles; camera/labels/light rigs excluded",
+      "glb_path": "tiles/CA_V7_X02_Y03.glb"
+    }
+  ],
+  "walkability": {
+    "status": "static 3D reconstruction; engine NavMesh/collision not baked",
+    "policy": "use street and courtyard gateways as candidate paths; exclude water, walls, house interiors unless explicitly authored",
+    "interactive_data": "POIs and schematic route nodes are provided; validate/author navigation in target engine"
+  },
+  "evidence_policy": "Documented city/ward/landmark names and broad sequences are separated from low-confidence reconstructed exact positions, architecture, roads and garden geometry. Routes are game navigation aids, not surveyed itineraries.",
+  "source_manifest": "free_explore_manifest_v5_water.json",
+  "project_files": {
+    "blend": "/workspace/changan_fullscale/tang_changan_free_explore_v7_ultra_world.blend",
+    "combined_glb": "/workspace/changan_fullscale/tang_changan_free_explore_v7_ultra_world.glb",
+    "cinematic_city": "/workspace/changan_fullscale/tang_changan_v7_city_cinematic_raw.png",
+    "cinematic_taiji": "/workspace/changan_fullscale/tang_changan_v7_taiji_cinematic_raw.png",
+    "cinematic_daming": "/workspace/changan_fullscale/tang_changan_v7_daming_cinematic_raw.png"
+  },
+  "content_additions": {
+    "curved_eave_roof_meshes": 0,
+    "rafter_detail_batches": 12,
+    "stone_balustrade_batches": 5,
+    "ceremonial_banner_meshes": 4,
+    "static_scale_figure_count": 20,
+    "house_roof_material_variants": 42
+  },
+  "playability_limit": "The GLB is a detailed static world, not an executable game. Use the 12 tile bounds/POIs to build streaming, collision, NPC animation and engine NavMesh in Unity/Unreal. Static scale figures are placeholders."
+}

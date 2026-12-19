@@ -1,0 +1,41 @@
+{
+  "project": "唐长安自由探索地图 v6｜太极宫与大明宫电影级局部深化",
+  "baseline": "v5_water_system preserved; only v6 file changed",
+  "scale": "1 Blender Unit = 1 m",
+  "city_footprint_m": [
+    9600,
+    8500
+  ],
+  "wards": 108,
+  "palace_locations": "Taiji Palace remains within north palace/citadel area; Daming Palace remains a separate NE precinct outside the outer city and shares its south boundary with the existing north city wall.",
+  "outputs": {
+    "blend": "/workspace/changan_fullscale/tang_changan_free_explore_v6_palaces.blend",
+    "glb": "/workspace/changan_fullscale/tang_changan_free_explore_v6_palaces.glb",
+    "taiji_cinematic": "/workspace/changan_fullscale/tang_changan_v6_taiji_cinematic.png",
+    "daming_cinematic": "/workspace/changan_fullscale/tang_changan_v6_daming_cinematic.png"
+  },
+  "evidence": {
+    "documented_sequence": "Taiji: Chengtian Gate / Taiji Hall / Liangyi Hall; Daming: Danfeng Gate / Hanyuan Hall / Xuanzheng Hall / Zichen Hall / Taiye Pond.",
+    "game_reconstruction": "Precise building coordinates, dimensions, timber framing, roof profiles, ornaments, garden shorelines, pond island, secondary courts, garden trees and cinematic lighting.",
+    "wall": "Daming outer palace walls use rammed-earth visual language; south shared wall is not duplicated. Display thickness/height and crenellations remain illustrative."
+  },
+  "sources": [
+    "中国文化研究院《美轮美奂的唐三宫》(2020)：https://chiculture.org.hk/sc/china-five-thousand-years/3442；仅支持空间序列/功能，不提供本模型逐殿实测坐标。",
+    "中国文化研究院《美轮美奂的唐三宫》(2020)：https://chiculture.org.hk/sc/china-five-thousand-years/3442；文化和旅游部含元殿遗址报道：https://www.mct.gov.cn/whzx/whyw/201112/t20111201_707767.htm；墙址/尺度参见项目研究摘记。",
+    "Daming wall and water research notes: /workspace/changan_fullscale/research_water_walls_sources.md"
+  ],
+  "deepseek_collaboration": {
+    "model": "deepseek-flash",
+    "parallel_specialists": 4,
+    "report": "/workspace/changan_fullscale/deepseek_palace_design_review.md"
+  },
+  "render_engine": "Blender Eevee Next; 1920x1080 output, 90% render scale; AgX and warm/cool cinematic light mix.",
+  "editable_groups": [
+    "01_太极宫_史料锚点与可切换骨架",
+    "02_太极宫_木构与院落游戏复原",
+    "01_大明宫_边界轴线与考古锚点",
+    "02_大明宫_殿宇台基园林游戏复原",
+    "00_V5_旧宫殿低模代理_保留可回退_不导出"
+  ],
+  "limits": "This is a cinematic game reconstruction, not a conservation-grade archaeological reconstruction. Documented names/functions and uncertain geometry are separately tagged on objects."
+}

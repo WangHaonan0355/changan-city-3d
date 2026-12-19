@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>唐长安城 V10 · 三维复原浏览器</title>
+<style>
+  :root{
+    --bg:#0d0f14; --panel:#161a23; --panel2:#1e2430; --line:#2a3140;
+    --tx:#e8ecf3; --tx2:#98a3b5; --tx3:#6b7689;
+    --gold:#c9a227; --accent:#5b8def;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);
+    font:13px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  #app{position:fixed;inset:0}
+  canvas{display:block;width:100%;height:100%}
+
+  /* loading */
+  #load{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:20px;z-index:100;transition:opacity .5s}
+  #load.hide{opacity:0;pointer-events:none}
+  .ttl{font-size:20px;font-weight:600;letter-spacing:.14em;color:var(--gold)}
+  .sub{color:var(--tx3);font-size:12px;letter-spacing:.05em}
+  .bar{width:min(420px,72vw);height:3px;background:var(--panel2);border-radius:2px;overflow:hidden}
+  #bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--accent));transition:width .25s}
+  #stat{color:var(--tx2);font-size:12px;font-variant-numeric:tabular-nums}
+
+  /* ui */
+  .panel{position:absolute;background:rgba(22,26,35,.92);border:1px solid var(--line);
+    border-radius:10px;backdrop-filter:blur(12px)}
+  #top{top:12px;left:12px;right:12px;padding:11px 15px;display:flex;align-items:center;
+    gap:14px;flex-wrap:wrap;z-index:10}
+  #top h1{font-size:14px;font-weight:600;letter-spacing:.08em;white-space:nowrap}
+  #top .meta{color:var(--tx3);font-size:11px;white-space:nowrap}
+  .spacer{flex:1}
+  .btn{background:var(--panel2);border:1px solid var(--line);color:var(--tx2);
+    padding:5px 11px;border-radius:6px;font-size:12px;cursor:pointer;transition:.15s;
+    white-space:nowrap;font-family:inherit}
+  .btn:hover{background:#283040;color:var(--tx);border-color:#3a4356}
+  .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  #left{top:62px;left:12px;width:206px;padding:12px;z-index:10;max-height:calc(100vh - 130px);
+    overflow-y:auto}
+  .grp{margin-bottom:15px}
+  .grp:last-child{margin-bottom:0}
+  .lbl{color:var(--tx3);font-size:10px;letter-spacing:.12em;margin-bottom:7px;text-transform:uppercase}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:4px 0;color:var(--tx2);font-size:12px}
+  .row .n{color:var(--tx3);font-size:11px;font-variant-numeric:tabular-nums}
+  .chk{display:flex;align-items:center;gap:7px;cursor:pointer;padding:3px 0;color:var(--tx2);
+    font-size:12px;user-select:none}
+  .chk:hover{color:var(--tx)}
+  .box{width:13px;height:13px;border:1px solid #3a4356;border-radius:3px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;transition:.15s}
+  .chk.on .box{background:var(--accent);border-color:var(--accent)}
+  .chk.on .box::after{content:"";width:7px;height:4px;border-left:1.5px solid #fff;
+    border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+  .dot{width:8px;height:8px;border-radius:2px;flex:0 0 auto}
+
+  #fps{bottom:12px;left:12px;padding:6px 11px;font-size:11px;color:var(--tx3);
+    font-variant-numeric:tabular-nums;z-index:10}
+  #fps b{color:var(--tx2);font-weight:500}
+
+  #help{bottom:12px;right:12px;padding:8px 12px;font-size:11px;color:var(--tx3);
+    line-height:1.7;z-index:10}
+  #help kbd{background:var(--panel2);border:1px solid var(--line);border-radius:3px;
+    padding:0 4px;font-family:ui-monospace,monospace;font-size:10px;color:var(--tx2)}
+
+  #msg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:50;
+    padding:16px 22px;text-align:center;display:none}
+  #msg.show{display:block}
+  #msg h3{font-size:14px;margin-bottom:6px;color:#e57373}
+  #msg p{font-size:12px;color:var(--tx2)}
+
+  ::-webkit-scrollbar{width:5px}
+  ::-webkit-scrollbar-thumb{background:#333c4d;border-radius:3px}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  @media(max-width:700px){
+    #left{display:none} #help{display:none}
+    #top{padding:9px 11px;gap:9px}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="load">
+  <div class="ttl">唐长安城 V10</div>
+  <div class="sub">考古尺度校准与证据分层 · 三维复原</div>
+  <div class="bar"><div id="bar"></div></div>
+  <div id="stat">正在初始化…</div>
+</div>
+
+<div id="msg"><h3></h3><p></p></div>
+
+<script type="importmap">
+{"imports":{
+  "three":"./vendor/three.module.js",
+  "three/addons/":"./vendor/"
+}}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+const $ = s => document.querySelector(s);
+const bar = $('#bar'), stat = $('#stat');
+
+// ---------------- renderer ----------------
+const app = $('#app');
+const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = false;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d0f14);
+scene.fog = new THREE.Fog(0x0d0f14, 3000, 16000);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 1, 60000);
+camera.position.set(4200, 2600, 5200);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 30;
+controls.maxDistance = 26000;
+
+// ---------------- lighting ----------------
+scene.add(new THREE.HemisphereLight(0xbcd4f0, 0x3a3228, 2.0));
+const sun = new THREE.DirectionalLight(0xfff0d8, 2.4);
+sun.position.set(-3000, 4200, 2400);
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0x8fa8cc, 0.55);
+fill.position.set(2600, 1800, -2000);
+scene.add(fill);
+
+// ---------------- load ----------------
+const draco = new DRACOLoader();
+draco.setDecoderPath('./vendor/draco/');
+// wasm decoder is several times faster than the JS fallback; we ship both.
+draco.setDecoderConfig({ type:'wasm' });
+// 3,709 primitives must all decode; the default 4 workers are the bottleneck.
+draco.setWorkerLimit(Math.max(4, Math.min(16, (navigator.hardwareConcurrency || 4))));
+draco.preload();
+
+const loader = new GLTFLoader();
+loader.setDRACOLoader(draco);
+// The source model's only 3 textures belong to one irrelevant CC0 prop, and a
+// dangling texture entry makes GLTFLoader throw inside loadTexture, which
+// aborts the entire load. Fail soft instead: an unusable texture becomes null.
+const realAssign = GLTFLoader.prototype.assignTexture;
+GLTFLoader.prototype.assignTexture = function (materialParams, mapName, mapDef) {
+  if (mapDef == null || typeof mapDef.index !== 'number') {
+    materialParams[mapName] = null;
+    return;
+  }
+  return realAssign.call(this, materialParams, mapName, mapDef);
+};
+
+// cache-bust the model URL so a rebuilt GLB is never masked by a stale cache
+const SAMPLE = new URLSearchParams(location.search).has('sample');
+const SRC = (SAMPLE ? './assets/sample.glb' : './assets/changan_batched.glb') + '?v=' + Date.now();
+
+let gltf = null, root = null;
+const drawGroups = [];   // {mesh, material, category, instances}
+
+const CATS = [
+  { key:'palace', name:'宫城与宫苑',   test:/宫|太极殿|两仪殿|太液池|大明宫|殿_|_殿|仪仗|角楼/ },
+  { key:'house',  name:'坊里民居',     test:/主屋|厢房|灶屋|偏屋|作坊|铺屋|临巷|临街|前店后宅|宅|户/ },
+  { key:'street', name:'街道与里坊',   test:/街|巷|御道|路|坊墙|坊_|市界|市_/ },
+  { key:'water',  name:'水系与桥渠',   test:/渠|池|水面|岸|桥|水/ },
+  { key:'ground', name:'地形与城墙',   test:/地面|地表|夯土|城墙|郭_|底板|台基|砂石|踏石/ },
+  { key:'prop',   name:'器物与构件',   test:/斗栱|瓦|门扇|柱础|檐柱|窗棂|粉墙|额枋|踏步|器物|井|树|桌/ },
+];
+
+function classify(name){
+  for (const c of CATS) if (c.test.test(name)) return c.key;
+  return 'prop';
+}
+
+function fail(msg, detail){
+  $('#msg').classList.add('show');
+  $('#msg h3').textContent = msg;
+  $('#msg p').innerHTML = detail;
+  $('#load').classList.add('hide');
+}
+
+loader.load(SRC, (g) => {
+  gltf = g;
+  root = g.scene;
+  scene.add(root);
+  // A failed texture must not abort the whole render: geometry is what matters.
+  try { buildGroups(); } catch (e) { console.error('buildGroups failed', e); }
+  try { buildUI(); } catch (e) { console.error('buildUI failed', e); }
+  frameAll();
+  $('#load').classList.add('hide');
+  animate();
+}, (evt) => {
+  if (evt.total) {
+    const pct = evt.loaded / evt.total * 100;
+    bar.style.width = pct.toFixed(1) + '%';
+    stat.textContent = `载入模型 ${(evt.loaded/1048576).toFixed(1)} / ${(evt.total/1048576).toFixed(1)} MB`;
+  } else if (stat.textContent.startsWith('载入')) {
+    stat.textContent = `载入模型 ${(evt.loaded/1048576).toFixed(1)} MB`;
+  }
+}, (err) => {
+  console.error(err);
+  fail('模型加载失败', String(err && err.message || err));
+});
+
+// ---------------- group draw calls by category ----------------
+function buildGroups(){
+  const map = new Map();
+  root.traverse(o => {
+    if (!o.isMesh || !o.geometry) return;
+    let inst = 1;
+    if (o.isInstancedMesh) inst = o.count;
+    const mat = Array.isArray(o.material) ? o.material[0] : o.material;
+    const cat = classify(o.name || (o.parent && o.parent.name) || '');
+    const key = (mat ? mat.uuid : 'nomat') + '|' + cat;
+    if (!map.has(key)) map.set(key, { mat, cat, meshes:[], instances:0, tris:0 });
+    const g = map.get(key);
+    g.meshes.push(o);
+    g.instances += inst;
+    const idx = o.geometry.index;
+    const verts = o.geometry.attributes.position?.count || 0;
+    g.tris += ((idx ? idx.count : verts) / 3) * inst;
+  });
+  for (const [, g] of map) drawGroups.push(g);
+  // #top is created by buildUI, which runs after this — only set the label
+  // if it already exists.
+  const meta = document.querySelector('#top .meta');
+  if (meta) {
+    const total = drawGroups.reduce((a, g) => a + g.instances, 0);
+    meta.textContent = `${drawGroups.length} 绘制批次 · ${total.toLocaleString()} 实例`;
+  }
+}
+
+// ---------------- UI ----------------
+function buildUI(){
+  const top = document.createElement('div');
+  top.className = 'panel'; top.id = 'top';
+  top.innerHTML = `
+    <h1>唐长安城 V10</h1>
+    <span class="meta"></span>
+    <div class="spacer"></div>
+    <button class="btn" id="bAll">全览</button>
+    <button class="btn" id="bTop">俯视</button>
+    <button class="btn" id="bWire">线框</button>
+    <button class="btn" id="bLight">光照</button>`;
+  document.body.appendChild(top);
+  // now that #top exists, publish the batch/instance counts
+  const meta = top.querySelector('.meta');
+  if (meta && drawGroups.length) {
+    const total = drawGroups.reduce((a, g) => a + g.instances, 0);
+    meta.textContent = `${drawGroups.length} 绘制批次 · ${total.toLocaleString()} 实例`;
+  }
+
+  const left = document.createElement('div');
+  left.className = 'panel'; left.id = 'left';
+  left.innerHTML = '<div class="lbl">内容分层</div>';
+  const box = document.createElement('div');
+  box.id = 'cats';
+  left.appendChild(box);
+  const totalRow = document.createElement('div');
+  totalRow.className = 'lbl'; totalRow.style.marginTop = '14px';
+  totalRow.textContent = '信息';
+  left.appendChild(totalRow);
+  const info = document.createElement('div');
+  info.className = 'row';
+  info.innerHTML = '<span>证据分级</span><span class="n">复原 / 游戏推定 / 视觉层</span>';
+  left.appendChild(info);
+  document.body.appendChild(left);
+
+  // category toggles
+  const counts = new Map();
+  for (const g of drawGroups) counts.set(g.cat, (counts.get(g.cat)||0) + g.instances);
+  for (const c of CATS) {
+    const row = document.createElement('div');
+    row.className = 'chk on';
+    const inst = counts.get(c.key) || 0;
+    row.innerHTML = `<span class="box"></span><span>${c.name}</span><span class="n" style="margin-left:auto;color:#6b7689;font-size:11px">${inst.toLocaleString()}</span>`;
+    row.onclick = () => {
+      const on = !row.classList.contains('on');
+      row.classList.toggle('on', on);
+      drawGroups.forEach(g => { if (g.cat === c.key) g.meshes.forEach(m => m.visible = on); });
+    };
+    box.appendChild(row);
+  }
+
+  const hemi = scene.children.find(c => c.isHemisphereLight);
+
+  let wire = false, lightMode = 0;
+  $('#bWire').onclick = e => {
+    wire = !wire; e.target.classList.toggle('on', wire);
+    drawGroups.forEach(g => g.meshes.forEach(m => {
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      mats.forEach(mm => { if (mm && 'wireframe' in mm) mm.wireframe = wire; });
+    }));
+  };
+  $('#bLight').onclick = e => {
+    lightMode = (lightMode+1) % 3;
+    e.target.classList.toggle('on', lightMode !== 0);
+    if (!hemi) return;
+    if (lightMode === 0) { sun.intensity = 2.4; hemi.intensity = 2.0; renderer.toneMappingExposure = 1.05; }
+    if (lightMode === 1) { sun.intensity = 0.15; hemi.intensity = 0.9; renderer.toneMappingExposure = 1.5; }
+    if (lightMode === 2) { sun.intensity = 3.4; hemi.intensity = 1.1; renderer.toneMappingExposure = 0.85; }
+  };
+
+  $('#bAll').onclick = () => frameAll();
+  $('#bTop').onclick = () => {
+    const box = new THREE.Box3();
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      if (o.isInstancedMesh && o.boundingBox) box.union(o.boundingBox);
+    });
+    if (box.isEmpty()) frameAll();
+    const c = box.getCenter(new THREE.Vector3());
+    const r = Math.max(box.getSize(new THREE.Vector3()).x, box.getSize(new THREE.Vector3()).z, 100);
+    controls.target.copy(c);
+    camera.position.set(c.x, c.y + r * 1.5, c.z + 1);
+    controls.update();
+  };
+
+  const fps = document.createElement('div');
+  fps.className = 'panel'; fps.id = 'fps';
+  fps.innerHTML = '<b>—</b> FPS · <b>—</b> 三角形';
+  document.body.appendChild(fps);
+
+  const help = document.createElement('div');
+  help.className = 'panel'; help.id = 'help';
+  help.innerHTML = '左键旋转 · 右键平移 · 滚轮缩放<br><kbd>W</kbd> 线框 <kbd>L</kbd> 光照 <kbd>F</kbd> 全览 <kbd>T</kbd> 俯视';
+  document.body.appendChild(help);
+
+  addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (k === 'w') $('#bWire').click();
+    if (k === 'l') $('#bLight').click();
+    if (k === 'f') $('#bAll').click();
+    if (k === 't') $('#bTop').click();
+  });
+
+  window.__fpsEl = fps;
+}
+
+function frameAll(){
+  // InstancedMesh bounding boxes are only valid after computeBoundingSphere/Box
+  // is called explicitly; setFromObject alone can return a degenerate box and
+  // park the camera kilometres away from the actual geometry.
+  const box = new THREE.Box3();
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+    if (o.isInstancedMesh) {
+      if (!o.boundingBox) o.computeBoundingBox();
+      if (o.boundingBox) box.union(o.boundingBox);
+    } else if (o.geometry.boundingBox) {
+      box.union(o.geometry.boundingBox);
+    }
+  });
+  if (box.isEmpty()) box.setFromObject(root);
+  const c = box.getCenter(new THREE.Vector3());
+  const s = box.getSize(new THREE.Vector3());
+  const r = Math.max(s.x, s.z, s.y, 1);
+  controls.target.copy(c);
+  camera.position.set(c.x + r * 0.55, c.y + r * 0.62, c.z + r * 0.72);
+  camera.near = Math.max(0.5, r / 5000);
+  camera.far = r * 12;
+  camera.updateProjectionMatrix();
+  controls.minDistance = r / 500;
+  controls.maxDistance = r * 6;
+  controls.update();
+  scene.fog.near = r * 1.2;
+  scene.fog.far = r * 6;
+}
+
+// ---------------- loop ----------------
+let frames = 0, lastFps = performance.now();
+function animate(){
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+  frames++;
+  const now = performance.now();
+  if (now - lastFps > 500) {
+    const el = window.__fpsEl;
+    if (el) {
+      let tris = 0;
+      for (const g of drawGroups) tris += g.tris;
+      el.innerHTML = `<b>${(frames*1000/(now-lastFps)).toFixed(0)}</b> FPS · <b>${(tris/1e6).toFixed(2)}M</b> 三角形`;
+    }
+    frames = 0; lastFps = now;
+  }
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

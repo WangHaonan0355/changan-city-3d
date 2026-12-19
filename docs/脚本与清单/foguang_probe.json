@@ -1,0 +1,65 @@
+{
+  "objects": 29,
+  "meshes": 11,
+  "polys": 771485,
+  "bounds": [
+    -160.0,
+    160.0,
+    -160.0,
+    160.0,
+    -0.23999999463558197,
+    17.514450073242188
+  ],
+  "dims": [
+    320.0,
+    320.0,
+    17.75445006787777
+  ],
+  "materials": [
+    [
+      "tang_tile",
+      2
+    ],
+    [
+      "tang_deck",
+      1
+    ],
+    [
+      "tang_dougong",
+      1
+    ],
+    [
+      "tang_jiaoliang",
+      1
+    ],
+    [
+      "tang_lattice",
+      1
+    ],
+    [
+      "tang_rafter",
+      1
+    ],
+    [
+      "tang_ridge",
+      1
+    ],
+    [
+      "tang_stone",
+      1
+    ],
+    [
+      "tang_wall",
+      1
+    ],
+    [
+      "tang_wood_zhu",
+      1
+    ],
+    [
+      "tang_ground",
+      1
+    ]
+  ],
+  "textured": []
+}

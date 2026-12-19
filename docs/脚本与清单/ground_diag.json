@@ -1,0 +1,934 @@
+{
+  "blend": "F:/新建文件夹/长安全城项目_完整交接材料包_2026-10-16/changan_fullscale/tang_changan_free_explore_v10_47_road.blend",
+  "view_transform": [
+    "AgX",
+    "AgX - Medium High Contrast"
+  ],
+  "materials": [
+    {
+      "name": "MINJU_STD_地面_亮",
+      "exists": true,
+      "users": 95,
+      "use_nodes": true,
+      "blend_method": "HASHED",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "label": "",
+          "bsdf": {
+            "Base Color": {
+              "linked": true,
+              "value": [
+                0.4300000071525574,
+                0.38499999046325684,
+                0.3199999928474426,
+                1.0
+              ]
+            },
+            "Roughness": {
+              "linked": false,
+              "value": 0.9200000166893005
+            },
+            "Metallic": {
+              "linked": false,
+              "value": 0.0
+            },
+            "Specular IOR Level": {
+              "linked": false,
+              "value": 0.15000000596046448
+            },
+            "IOR": {
+              "linked": false,
+              "value": 1.5
+            }
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "label": ""
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "TEX_COORD",
+          "label": ""
+        },
+        {
+          "name": "Noise Texture",
+          "type": "TEX_NOISE",
+          "label": ""
+        },
+        {
+          "name": "Bump",
+          "type": "BUMP",
+          "label": ""
+        },
+        {
+          "name": "Texture Coordinate.001",
+          "type": "TEX_COORD",
+          "label": ""
+        },
+        {
+          "name": "Mapping",
+          "type": "MAPPING",
+          "label": "",
+          "scale": [
+            1.399999976158142,
+            1.399999976158142,
+            1.399999976158142
+          ],
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "label": "",
+          "image": "dirt_Diffuse_1k.jpg",
+          "image_stats": {
+            "size": [
+              1024,
+              1024
+            ],
+            "channels": 4,
+            "mean_luma_linear": 0.3306,
+            "colorspace": "sRGB"
+          },
+          "projection": "FLAT",
+          "extension": "REPEAT",
+          "interpolation": "Linear",
+          "tex_coord_source": "MAPPING.Vector"
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "label": "",
+          "blend_type": "MULTIPLY",
+          "fac": 0.8999999761581421,
+          "color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "label": "",
+          "image": "dirt_nor_gl_1k.jpg",
+          "image_stats": {
+            "size": [
+              1024,
+              1024
+            ],
+            "channels": 4,
+            "mean_luma_linear": 0.5323,
+            "colorspace": "Non-Color"
+          },
+          "projection": "FLAT",
+          "extension": "REPEAT",
+          "interpolation": "Linear",
+          "tex_coord_source": "MAPPING.Vector"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "label": ""
+        },
+        {
+          "name": "MOTTLE_MAP",
+          "type": "MAPPING",
+          "label": "",
+          "scale": [
+            0.00800000037997961,
+            0.00800000037997961,
+            0.00800000037997961
+          ],
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Noise Texture.001",
+          "type": "TEX_NOISE",
+          "label": ""
+        },
+        {
+          "name": "Color Ramp",
+          "type": "VALTORGB",
+          "label": ""
+        },
+        {
+          "name": "MOTTLE_MIX",
+          "type": "MIX_RGB",
+          "label": "",
+          "blend_type": "MULTIPLY",
+          "fac": 0.550000011920929,
+          "color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        }
+      ],
+      "links": [
+        "Principled BSDF.BSDF -> Material Output.Surface",
+        "Texture Coordinate.Object -> Noise Texture.Vector",
+        "Noise Texture.Fac -> Bump.Height",
+        "Texture Coordinate.001.UV -> Mapping.Vector",
+        "Mapping.Vector -> Image Texture.Vector",
+        "Image Texture.Color -> Mix (Legacy).Color2",
+        "Mapping.Vector -> Image Texture.001.Vector",
+        "Image Texture.001.Color -> Normal Map.Color",
+        "Normal Map.Normal -> Principled BSDF.Normal",
+        "Texture Coordinate.Object -> MOTTLE_MAP.Vector",
+        "MOTTLE_MAP.Vector -> Noise Texture.001.Vector",
+        "Noise Texture.001.Fac -> Color Ramp.Fac",
+        "Mix (Legacy).Color -> MOTTLE_MIX.Color1",
+        "Color Ramp.Color -> MOTTLE_MIX.Color2",
+        "MOTTLE_MIX.Color -> Principled BSDF.Base Color"
+      ]
+    },
+    {
+      "name": "GROUND_路网",
+      "exists": false
+    },
+    {
+      "name": "GROUND_路网_石板v47",
+      "exists": true,
+      "users": 3,
+      "use_nodes": true,
+      "blend_method": "HASHED",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "label": "",
+          "bsdf": {
+            "Base Color": {
+              "linked": true,
+              "value": [
+                0.39500001072883606,
+                0.3499999940395355,
+                0.28999999165534973,
+                1.0
+              ]
+            },
+            "Roughness": {
+              "linked": false,
+              "value": 0.8799999952316284
+            },
+            "Metallic": {
+              "linked": false,
+              "value": 0.0
+            },
+            "Specular IOR Level": {
+              "linked": false,
+              "value": 0.11999999731779099
+            },
+            "IOR": {
+              "linked": false,
+              "value": 1.5
+            }
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "label": ""
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "TEX_COORD",
+          "label": ""
+        },
+        {
+          "name": "Mapping",
+          "type": "MAPPING",
+          "label": "",
+          "scale": [
+            1.2000000476837158,
+            1.2000000476837158,
+            1.2000000476837158
+          ],
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "label": "",
+          "image": "granite_tile_Diffuse_1k.jpg",
+          "image_stats": {
+            "size": [
+              1024,
+              1024
+            ],
+            "channels": 4,
+            "mean_luma_linear": 0.3068,
+            "colorspace": "sRGB"
+          },
+          "projection": "FLAT",
+          "extension": "REPEAT",
+          "interpolation": "Linear",
+          "tex_coord_source": "MAPPING.Vector"
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "label": "",
+          "blend_type": "MULTIPLY",
+          "fac": 0.8999999761581421,
+          "color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "name": "Mapping.001",
+          "type": "MAPPING",
+          "label": "",
+          "scale": [
+            0.009999999776482582,
+            0.009999999776482582,
+            0.009999999776482582
+          ],
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Noise Texture",
+          "type": "TEX_NOISE",
+          "label": ""
+        },
+        {
+          "name": "Color Ramp",
+          "type": "VALTORGB",
+          "label": ""
+        },
+        {
+          "name": "Mix (Legacy).001",
+          "type": "MIX_RGB",
+          "label": "",
+          "blend_type": "MULTIPLY",
+          "fac": 0.6499999761581421,
+          "color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "label": "",
+          "image": "granite_tile_nor_gl_1k.jpg",
+          "image_stats": {
+            "size": [
+              1024,
+              1024
+            ],
+            "channels": 4,
+            "mean_luma_linear": 0.5357,
+            "colorspace": "Non-Color"
+          },
+          "projection": "FLAT",
+          "extension": "REPEAT",
+          "interpolation": "Linear",
+          "tex_coord_source": "MAPPING.Vector"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "label": ""
+        },
+        {
+          "name": "Mix (Legacy).002",
+          "type": "MIX_RGB",
+          "label": "",
+          "blend_type": "MULTIPLY",
+          "fac": 1.0,
+          "color2": [
+            0.8600000143051147,
+            0.8700000047683716,
+            0.8500000238418579,
+            1.0
+          ]
+        }
+      ],
+      "links": [
+        "Principled BSDF.BSDF -> Material Output.Surface",
+        "Texture Coordinate.UV -> Mapping.Vector",
+        "Mapping.Vector -> Image Texture.Vector",
+        "Image Texture.Color -> Mix (Legacy).Color2",
+        "Texture Coordinate.Object -> Mapping.001.Vector",
+        "Mapping.001.Vector -> Noise Texture.Vector",
+        "Noise Texture.Fac -> Color Ramp.Fac",
+        "Mix (Legacy).Color -> Mix (Legacy).001.Color1",
+        "Color Ramp.Color -> Mix (Legacy).001.Color2",
+        "Mapping.Vector -> Image Texture.001.Vector",
+        "Image Texture.001.Color -> Normal Map.Color",
+        "Normal Map.Normal -> Principled BSDF.Normal",
+        "Mix (Legacy).001.Color -> Mix (Legacy).002.Color1",
+        "Mix (Legacy).002.Color -> Principled BSDF.Base Color"
+      ]
+    },
+    {
+      "name": "GROUND_地台_石板v47",
+      "exists": true,
+      "users": 1,
+      "use_nodes": true,
+      "blend_method": "HASHED",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "label": "",
+          "bsdf": {
+            "Base Color": {
+              "linked": true,
+              "value": [
+                0.33500000834465027,
+                0.29499998688697815,
+                0.24500000476837158,
+                1.0
+              ]
+            },
+            "Roughness": {
+              "linked": false,
+              "value": 0.8799999952316284
+            },
+            "Metallic": {
+              "linked": false,
+              "value": 0.0
+            },
+            "Specular IOR Level": {
+              "linked": false,
+              "value": 0.11999999731779099
+            },
+            "IOR": {
+              "linked": false,
+              "value": 1.5
+            }
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "label": ""
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "TEX_COORD",
+          "label": ""
+        },
+        {
+          "name": "Mapping",
+          "type": "MAPPING",
+          "label": "",
+          "scale": [
+            0.8999999761581421,
+            0.8999999761581421,
+            0.8999999761581421
+          ],
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "label": "",
+          "image": "granite_tile_Diffuse_1k.jpg",
+          "image_stats": {
+            "size": [
+              1024,
+              1024
+            ],
+            "channels": 4,
+            "mean_luma_linear": 0.3068,
+            "colorspace": "sRGB"
+          },
+          "projection": "FLAT",
+          "extension": "REPEAT",
+          "interpolation": "Linear",
+          "tex_coord_source": "MAPPING.Vector"
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "label": "",
+          "blend_type": "MULTIPLY",
+          "fac": 0.8999999761581421,
+          "color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "name": "Mapping.001",
+          "type": "MAPPING",
+          "label": "",
+          "scale": [
+            0.006000000052154064,
+            0.006000000052154064,
+            0.006000000052154064
+          ],
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Noise Texture",
+          "type": "TEX_NOISE",
+          "label": ""
+        },
+        {
+          "name": "Color Ramp",
+          "type": "VALTORGB",
+          "label": ""
+        },
+        {
+          "name": "Mix (Legacy).001",
+          "type": "MIX_RGB",
+          "label": "",
+          "blend_type": "MULTIPLY",
+          "fac": 0.75,
+          "color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "label": "",
+          "image": "granite_tile_nor_gl_1k.jpg",
+          "image_stats": {
+            "size": [
+              1024,
+              1024
+            ],
+            "channels": 4,
+            "mean_luma_linear": 0.5357,
+            "colorspace": "Non-Color"
+          },
+          "projection": "FLAT",
+          "extension": "REPEAT",
+          "interpolation": "Linear",
+          "tex_coord_source": "MAPPING.Vector"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "label": ""
+        },
+        {
+          "name": "Mix (Legacy).002",
+          "type": "MIX_RGB",
+          "label": "",
+          "blend_type": "MULTIPLY",
+          "fac": 1.0,
+          "color2": [
+            0.8399999737739563,
+            0.8500000238418579,
+            0.8299999833106995,
+            1.0
+          ]
+        }
+      ],
+      "links": [
+        "Principled BSDF.BSDF -> Material Output.Surface",
+        "Texture Coordinate.UV -> Mapping.Vector",
+        "Mapping.Vector -> Image Texture.Vector",
+        "Image Texture.Color -> Mix (Legacy).Color2",
+        "Texture Coordinate.Object -> Mapping.001.Vector",
+        "Mapping.001.Vector -> Noise Texture.Vector",
+        "Noise Texture.Fac -> Color Ramp.Fac",
+        "Mix (Legacy).Color -> Mix (Legacy).001.Color1",
+        "Color Ramp.Color -> Mix (Legacy).001.Color2",
+        "Mapping.Vector -> Image Texture.001.Vector",
+        "Image Texture.001.Color -> Normal Map.Color",
+        "Normal Map.Normal -> Principled BSDF.Normal",
+        "Mix (Legacy).001.Color -> Mix (Legacy).002.Color1",
+        "Mix (Legacy).002.Color -> Principled BSDF.Base Color"
+      ]
+    },
+    {
+      "name": "S0404_地面_石板v47",
+      "exists": true,
+      "users": 1,
+      "use_nodes": true,
+      "blend_method": "HASHED",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "label": "",
+          "bsdf": {
+            "Base Color": {
+              "linked": true,
+              "value": [
+                0.4300000071525574,
+                0.38499999046325684,
+                0.3199999928474426,
+                1.0
+              ]
+            },
+            "Roughness": {
+              "linked": false,
+              "value": 0.8799999952316284
+            },
+            "Metallic": {
+              "linked": false,
+              "value": 0.0
+            },
+            "Specular IOR Level": {
+              "linked": false,
+              "value": 0.15000000596046448
+            },
+            "IOR": {
+              "linked": false,
+              "value": 1.5
+            }
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "label": ""
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "TEX_COORD",
+          "label": ""
+        },
+        {
+          "name": "Noise Texture",
+          "type": "TEX_NOISE",
+          "label": ""
+        },
+        {
+          "name": "Bump",
+          "type": "BUMP",
+          "label": ""
+        },
+        {
+          "name": "Texture Coordinate.001",
+          "type": "TEX_COORD",
+          "label": ""
+        },
+        {
+          "name": "Mapping",
+          "type": "MAPPING",
+          "label": "",
+          "scale": [
+            1.399999976158142,
+            1.399999976158142,
+            1.399999976158142
+          ],
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "label": "",
+          "image": "granite_tile_Diffuse_1k.jpg",
+          "image_stats": {
+            "size": [
+              1024,
+              1024
+            ],
+            "channels": 4,
+            "mean_luma_linear": 0.3068,
+            "colorspace": "sRGB"
+          },
+          "projection": "FLAT",
+          "extension": "REPEAT",
+          "interpolation": "Linear",
+          "tex_coord_source": "MAPPING.Vector"
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "label": "",
+          "blend_type": "MULTIPLY",
+          "fac": 0.8999999761581421,
+          "color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "label": "",
+          "image": "granite_tile_nor_gl_1k.jpg",
+          "image_stats": {
+            "size": [
+              1024,
+              1024
+            ],
+            "channels": 4,
+            "mean_luma_linear": 0.5357,
+            "colorspace": "Non-Color"
+          },
+          "projection": "FLAT",
+          "extension": "REPEAT",
+          "interpolation": "Linear",
+          "tex_coord_source": "MAPPING.Vector"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "label": ""
+        },
+        {
+          "name": "MOTTLE_MAP",
+          "type": "MAPPING",
+          "label": "",
+          "scale": [
+            0.00800000037997961,
+            0.00800000037997961,
+            0.00800000037997961
+          ],
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Noise Texture.001",
+          "type": "TEX_NOISE",
+          "label": ""
+        },
+        {
+          "name": "Color Ramp",
+          "type": "VALTORGB",
+          "label": ""
+        },
+        {
+          "name": "MOTTLE_MIX",
+          "type": "MIX_RGB",
+          "label": "",
+          "blend_type": "MULTIPLY",
+          "fac": 0.550000011920929,
+          "color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "name": "Mix (Legacy).001",
+          "type": "MIX_RGB",
+          "label": "",
+          "blend_type": "MULTIPLY",
+          "fac": 1.0,
+          "color2": [
+            0.8199999928474426,
+            0.8199999928474426,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ],
+      "links": [
+        "Principled BSDF.BSDF -> Material Output.Surface",
+        "Texture Coordinate.Object -> Noise Texture.Vector",
+        "Noise Texture.Fac -> Bump.Height",
+        "Texture Coordinate.001.UV -> Mapping.Vector",
+        "Mapping.Vector -> Image Texture.Vector",
+        "Image Texture.Color -> Mix (Legacy).Color2",
+        "Mapping.Vector -> Image Texture.001.Vector",
+        "Image Texture.001.Color -> Normal Map.Color",
+        "Normal Map.Normal -> Principled BSDF.Normal",
+        "Texture Coordinate.Object -> MOTTLE_MAP.Vector",
+        "MOTTLE_MAP.Vector -> Noise Texture.001.Vector",
+        "Noise Texture.001.Fac -> Color Ramp.Fac",
+        "Mix (Legacy).Color -> MOTTLE_MIX.Color1",
+        "Color Ramp.Color -> MOTTLE_MIX.Color2",
+        "MOTTLE_MIX.Color -> Mix (Legacy).001.Color1",
+        "Mix (Legacy).001.Color -> Principled BSDF.Base Color"
+      ]
+    }
+  ],
+  "world": [
+    {
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "strength": 0.3799999952316284
+    }
+  ],
+  "lights": [
+    {
+      "name": "V3_Detail_Fill",
+      "energy": 3600.0,
+      "type": "AREA",
+      "hide_render": false,
+      "rot": [
+        1.109,
+        0.0,
+        1.087
+      ]
+    },
+    {
+      "name": "V3_Detail_Key",
+      "energy": 6200.0,
+      "type": "AREA",
+      "hide_render": false,
+      "rot": [
+        0.919,
+        -0.0,
+        -0.745
+      ]
+    },
+    {
+      "name": "V3_Detail_Rim",
+      "energy": 4200.0,
+      "type": "AREA",
+      "hide_render": false,
+      "rot": [
+        0.901,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "V4_Street_Fill",
+      "energy": 4200.0,
+      "type": "AREA",
+      "hide_render": false,
+      "rot": [
+        1.031,
+        -0.0,
+        1.938
+      ]
+    },
+    {
+      "name": "V4_Street_Key",
+      "energy": 7200.0,
+      "type": "AREA",
+      "hide_render": false,
+      "rot": [
+        0.824,
+        0.0,
+        -0.876
+      ]
+    },
+    {
+      "name": "V4_Street_Rim",
+      "energy": 3600.0,
+      "type": "AREA",
+      "hide_render": false,
+      "rot": [
+        1.029,
+        0.0,
+        2.881
+      ]
+    },
+    {
+      "name": "V6_大明宫_夕照主补光",
+      "energy": 720000.0,
+      "type": "AREA",
+      "hide_render": false,
+      "rot": [
+        1.338,
+        0.0,
+        -1.176
+      ]
+    },
+    {
+      "name": "V6_大明宫_水面冷色轮廓",
+      "energy": 210000.0,
+      "type": "AREA",
+      "hide_render": false,
+      "rot": [
+        1.381,
+        -0.0,
+        2.318
+      ]
+    },
+    {
+      "name": "V6_太极宫_冷色环境补光",
+      "energy": 170000.0,
+      "type": "AREA",
+      "hide_render": false,
+      "rot": [
+        1.408,
+        0.0,
+        1.623
+      ]
+    },
+    {
+      "name": "V6_太极宫_暖色轮廓补光",
+      "energy": 580000.0,
+      "type": "AREA",
+      "hide_render": false,
+      "rot": [
+        1.313,
+        -0.0,
+        -0.44
+      ]
+    },
+    {
+      "name": "V6_电影主光_低角暖阳",
+      "energy": 2.200000047683716,
+      "type": "SUN",
+      "hide_render": false,
+      "rot": [
+        1.09,
+        0.0,
+        0.112
+      ]
+    },
+    {
+      "name": "长安暖日光",
+      "energy": 1.350000023841858,
+      "type": "SUN",
+      "hide_render": false,
+      "rot": [
+        0.419,
+        -0.262,
+        -0.559
+      ]
+    }
+  ]
+}
